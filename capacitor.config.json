@@ -1,0 +1,15 @@
+{
+  "appId": "com.hasana.app",
+  "appName": "حسنة",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_hasana",
+      "iconColor": "#0E5A4F"
+    },
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitHint": "cover"
+    }
+  }
+}

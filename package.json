@@ -1,0 +1,54 @@
+{
+  "name": "hasana",
+  "productName": "Hasana",
+  "version": "1.0.0",
+  "description": "حسنة: أذكار وتذكير كل ساعة",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start:desktop": "electron .",
+    "build:win": "electron-builder --win nsis --publish never",
+    "prepare:android": "node scripts/prepare-android.js"
+  },
+  "build": {
+    "appId": "com.hasana.app",
+    "productName": "Hasana",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Hasana-Setup-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/local-notifications": "^8.3.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
